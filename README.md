@@ -12,7 +12,7 @@ Herramienta de diagnóstico automatizado para soporte IT (*Help Desk* / *Desktop
 * **Códigos de salida y trazabilidad:** genera un `.log` y un `.json` por ejecución, devolviendo código `0` si todo está `OK` o `1` si hay advertencias (`WARN`).
 
 ## Estructura del proyecto
-
+```text
 endpoint-health-check/
 ├── README.md
 ├── .gitignore
