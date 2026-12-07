@@ -1,0 +1,68 @@
+---
+
+### 2. Archivo `docs/triage-runbook.md`
+
+```markdown
+# Runbook de Triage Inicial de Endpoints
+
+Este documento establece el procedimiento estándar de soporte Nivel 1 / Nivel 2 cuando `Invoke-EndpointHealthCheck.ps1` reporta una advertencia (`WARN`) o falla.
+
+---
+
+## 1. Disco C: con bajo espacio libre (`Status: WARN`)
+
+**Síntoma:** El porcentaje libre en `C:` es inferior al umbral definido en `thresholds.json` (por defecto, 15%).
+
+**Pasos de verificación y mitigación:**
+1. Identificar carpetas con mayor consumo en el perfil del usuario (`Descargas`, `Escritorio`, caché de navegadores o archivos temporales).
+2. Ejecutar limpieza segura de archivos temporales de usuario (`%TEMP%`) y papelera de reciclaje previa confirmación con el usuario.
+3. Verificar si existen actualizaciones de Windows descargadas pendientes de instalación o carpetas residuales (`Windows.old`).
+4. Volver a ejecutar el script para confirmar que el espacio libre supera el umbral.
+
+**Criterio de escalamiento:**
+* Escalar a Nivel 2 / Administración de Sistemas si el consumo proviene de carpetas de sistema (`C:\Windows\WinSxS` o registros de aplicaciones corporativas) o si el disco físico requiere ampliación.
+
+---
+
+## 2. Uso elevado de Memoria RAM (`Status: WARN`)
+
+**Síntoma:** El porcentaje de memoria utilizada supera el límite configurado (por defecto, 85%).
+
+**Pasos de verificación y mitigación:**
+1. Revisar procesos activos ordenados por consumo de memoria (`Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10 Name, Id, @{Name="MB";Expression={[math]::Round($_.WorkingSet64 / 1MB, 2)}}`).
+2. Consultar el tiempo de actividad (*uptime*) del equipo; si supera los 7 días sin reinicio, coordinar un reinicio limpio con el usuario.
+3. Identificar pestañas excesivas en navegadores o aplicaciones en segundo plano no esenciales.
+
+**Criterio de escalamiento:**
+* Escalar si un proceso corporativo o agente de seguridad presenta fuga de memoria (*memory leak*) persistente tras reiniciar, o si el equipo requiere ampliación de hardware.
+
+---
+
+## 3. Servicios críticos detenidos (`Status: Stopped` o `NOT_FOUND`)
+
+**Síntoma:** Uno o más servicios definidos en `criticalServices` no se encuentran en estado `Running`.
+
+**Acciones por servicio:**
+* **`Spooler` (Cola de impresión):** intentar reiniciar el servicio (`Restart-Service -Name Spooler`). Si vuelve a detenerse, revisar trabajos atascados en `C:\Windows\System32\spool\PRINTERS`.
+* **`Dnscache` (Cliente DNS):** verificar estado y probar limpieza de caché con `ipconfig /flushdns`.
+* **`wuauserv` (Windows Update):** si está detenido en modo manual, iniciar el servicio (`Start-Service -Name wuauserv`) y comprobar si existen políticas de grupo (GPO) que gestionen las actualizaciones.
+
+**Criterio de escalamiento:**
+* Escalar a Nivel 2 / Infraestructura si el servicio falla con errores de acceso denegado, corrupción de dependencias o bloqueo por GPO no documentado.
+
+---
+
+## 4. Fallo de conectividad de red (`Reachable: false`)
+
+**Síntoma:** Uno o ambos destinos en `pingTargets` (`1.1.1.1`, `8.8.8.8`) no responden.
+
+**Pasos de verificación y mitigación:**
+1. Confirmar si el usuario está conectado por Wi-Fi, Ethernet o VPN corporativa.
+2. Verificar la configuración IP local y puerta de enlace predeterminada (`Get-NetIPConfiguration`).
+3. Probar conectividad hacia la puerta de enlace (*gateway*) local:
+   * Si **no** responde el *gateway*: revisar cableado, adaptador de red deshabilitado o estado del Wi-Fi.
+   * Si **sí** responde el *gateway* pero no los destinos externos: descartar bloqueo de firewall local, proxy o caída del proveedor de Internet (ISP).
+4. Si el ping por IP funciona pero el usuario no puede navegar por nombre de dominio, probar resolución DNS con `Resolve-DnsName google.com`.
+
+**Criterio de escalamiento:**
+* Escalar a Redes / Infraestructura si el fallo afecta a múltiples puestos en la misma subred o si hay caída confirmada de túnel VPN / enlace ISP.

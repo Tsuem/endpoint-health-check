@@ -1,0 +1,63 @@
+{
+  "GeneratedAt": "2026-12-07T03:27:12.0000000-03:00",
+  "ComputerName": "WS-CORP-0142",
+  "OverallStatus": "WARN",
+  "ExitCode": 1,
+  "DiskC": {
+    "FreePercent": 45.79,
+    "FreeGB": 109.16,
+    "TotalGB": 238.38,
+    "Status": "OK"
+  },
+  "Memory": {
+    "UsedPercent": 83.29,
+    "FreeMB": 1001,
+    "TotalMB": 5989,
+    "Status": "OK"
+  },
+  "Services": [
+    {
+      "Name": "Spooler",
+      "Status": "Running",
+      "StartType": "Automatic"
+    },
+    {
+      "Name": "wuauserv",
+      "Status": "Stopped",
+      "StartType": "Manual"
+    },
+    {
+      "Name": "Dnscache",
+      "Status": "Running",
+      "StartType": "Automatic"
+    }
+  ],
+  "NetworkPing": [
+    {
+      "Target": "1.1.1.1",
+      "Reachable": true
+    },
+    {
+      "Target": "8.8.8.8",
+      "Reachable": true
+    }
+  ],
+  "DnsResolution": [
+    {
+      "Domain": "www.microsoft.com",
+      "Resolved": true,
+      "Addresses": [
+        "23.197.12.145"
+      ],
+      "Error": null
+    },
+    {
+      "Domain": "www.google.com",
+      "Resolved": true,
+      "Addresses": [
+        "142.250.190.68"
+      ],
+      "Error": null
+    }
+  ]
+}

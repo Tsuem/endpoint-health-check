@@ -1,0 +1,17 @@
+{
+  "minFreeDiskPercent": 15,
+  "maxMemoryUsedPercent": 85,
+  "pingTargets": [
+    "1.1.1.1",
+    "8.8.8.8"
+  ],
+  "dnsTestDomains": [
+    "www.microsoft.com",
+    "www.google.com"
+  ],
+  "criticalServices": [
+    "Spooler",
+    "wuauserv",
+    "Dnscache"
+  ]
+}

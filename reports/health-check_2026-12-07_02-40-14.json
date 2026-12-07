@@ -1,0 +1,43 @@
+﻿{
+    "GeneratedAt":  "2026-12-07T02:40:16.7899645-03:00",
+    "ComputerName":  "TSUE",
+    "DiskC":  {
+                  "FreePercent":  45.83,
+                  "FreeGB":  217.55,
+                  "TotalGB":  474.72,
+                  "Status":  "OK"
+              },
+    "Memory":  {
+                   "UsedPercent":  89.55,
+                   "FreeMB":  626,
+                   "TotalMB":  5989,
+                   "Status":  "WARN"
+               },
+    "Services":  [
+                     {
+                         "Name":  "Spooler",
+                         "Status":  "Running",
+                         "StartType":  "Automatic"
+                     },
+                     {
+                         "Name":  "wuauserv",
+                         "Status":  "Stopped",
+                         "StartType":  "Manual"
+                     },
+                     {
+                         "Name":  "Dnscache",
+                         "Status":  "Running",
+                         "StartType":  "Automatic"
+                     }
+                 ],
+    "NetworkPing":  [
+                        {
+                            "Target":  "1.1.1.1",
+                            "Reachable":  true
+                        },
+                        {
+                            "Target":  "8.8.8.8",
+                            "Reachable":  true
+                        }
+                    ]
+}
