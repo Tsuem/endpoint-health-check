@@ -1,6 +1,0 @@
-﻿[2026-12-07 03:27:12] [INFO] Iniciando diagnostico en host: TSUE
-[2026-12-07 03:27:12] [OK] Disco C: libre 45.79% (umbral minimo: 15%)
-[2026-12-07 03:27:12] [OK] Memoria en uso: 83.29% (1001 MB libres de 5989 MB)
-[2026-12-07 03:27:12] [WARN] Servicio 'wuauserv' en estado: Stopped
-[2026-12-07 03:27:14] [INFO] Reporte JSON guardado en: C:\Users\tsuem\OneDrive\Escritorio\Proyectos\endpoint-health-check\src\..\reports\health-check_2026-12-07_03-27-12.json
-[2026-12-07 03:27:14] [INFO] Finalizado con estado global: WARN (ExitCode: 1)

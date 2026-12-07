@@ -1,4 +1,0 @@
-[2026-12-07 02:40:14] [INFO] Iniciando diagnostico en host: TSUE
-[2026-12-07 02:40:14] [OK] Disco C: libre 45.83% (umbral minimo: 15%)
-[2026-12-07 02:40:14] [WARN] Memoria en uso: 89.55% (626 MB libres de 5989 MB)
-[2026-12-07 02:40:16] [INFO] Reporte JSON guardado en: C:\Users\tsuem\OneDrive\Escritorio\Proyectos\endpoint-health-check\src\..\reports\health-check_2026-12-07_02-40-14.json
