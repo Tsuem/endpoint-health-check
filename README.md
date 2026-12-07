@@ -13,7 +13,6 @@ Herramienta de diagnóstico automatizado para soporte IT (*Help Desk* / *Desktop
 
 ## Estructura del proyecto
 
-```text
 endpoint-health-check/
 ├── README.md
 ├── .gitignore
