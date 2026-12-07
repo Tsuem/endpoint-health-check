@@ -13,6 +13,7 @@ Herramienta de diagnóstico automatizado para soporte IT (*Help Desk* / *Desktop
 
 ## Estructura del proyecto
 
+```text
 endpoint-health-check/
 ├── README.md
 ├── .gitignore
@@ -27,26 +28,32 @@ endpoint-health-check/
 ```
 
 ## Requisitos
-Windows 10 / Windows 11 o Windows Server 2016+.
 
-PowerShell 5.1 o PowerShell 7+.
+* Windows 10 / Windows 11 o Windows Server 2016+.
+* PowerShell 5.1 o PowerShell 7+.
+* Permisos estándar de usuario (no requiere elevación de administrador para las consultas de solo lectura incluidas).
 
-Permisos estándar de usuario (no requiere elevación de administrador para las consultas de solo lectura incluidas).
- 
 ## Uso
-Clona o descarga este repositorio.
 
-Ajusta los umbrales y servicios a monitorear en config/thresholds.json si es necesario.
+1. Clona o descarga este repositorio.
+2. Ajusta los umbrales y servicios a monitorear en `config/thresholds.json` si es necesario.
+3. Abre una terminal de PowerShell en la raíz del proyecto y ejecuta:
 
-Abre una terminal de PowerShell en la raíz del proyecto y ejecuta:
+```powershell
 .\src\Invoke-EndpointHealthCheck.ps1
+```
 
-##Parámetros opcionales
+### Parámetros opcionales
+
 Puedes especificar una ruta distinta para el archivo de configuración o para la carpeta donde se guardarán los reportes:
+
+```powershell
 .\src\Invoke-EndpointHealthCheck.ps1 -ConfigPath ".\config\thresholds.json" -OutputDirectory ".\reports"
+```
 
-Nota: Si la política de ejecución de scripts está restringida en tu equipo, puedes ejecutarlo en la sesión actual con:
-powershell -ExecutionPolicy Bypass -File .\src\Invoke-EndpointHealthCheck.ps1
+> **Nota:** Si la política de ejecución de scripts está restringida en tu equipo, puedes ejecutarlo en la sesión actual con:
+> `powershell -ExecutionPolicy Bypass -File .\src\Invoke-EndpointHealthCheck.ps1`
 
-##Documentación operativa
-Consulta docs/triage-runbook.md para ver los pasos de verificación, mitigación y escalamiento ante cada alerta, y examples/sample-report.json para revisar un ejemplo de salida JSON.
+## Documentación operativa
+
+Consulta [`docs/triage-runbook.md`](docs/triage-runbook.md) para ver los pasos de verificación, mitigación y escalamiento ante cada alerta, y [`examples/sample-report.json`](examples/sample-report.json) para revisar un ejemplo de salida JSON.
