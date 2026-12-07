@@ -25,6 +25,7 @@ endpoint-health-check/
 │   └── sample-report.json
 └── src/
     └── Invoke-EndpointHealthCheck.ps1
+```
 
 ## Requisitos
 Windows 10 / Windows 11 o Windows Server 2016+.
